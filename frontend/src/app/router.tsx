@@ -4,6 +4,8 @@ import { LoadingSpinner } from '@/core/components/LoadingSpinner';
 import { RootLayout } from '@/pages/layouts/RootLayout';
 
 const HomePage = lazy(() => import('@/pages/Home'));
+const CakeCatalogPage = lazy(() => import('@/pages/CakeCatalog'));
+const CakeDetailPage = lazy(() => import('@/pages/CakeDetail'));
 const NotFoundPage = lazy(() => import('@/pages/NotFound'));
 
 /**
@@ -24,6 +26,8 @@ export const AppRouter = () => {
       <Routes>
         <Route path="/" element={<RootLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="catalogo" element={<CakeCatalogPage />} />
+          <Route path="catalogo/:id" element={<CakeDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
